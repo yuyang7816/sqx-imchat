@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.complaint.db.mapper.ImComplaintMapper">
+
+    <select id="pageInfo" resultType="com.sqx.app.complaint.db.domain.vo.ImComplaintVo">
+        SELECT
+            ic.*,
+            u.user_name
+        FROM
+            im_complaint ic
+        LEFT JOIN tb_user u ON ic.user_id = u.user_id
+        LEFT JOIN tb_user tu ON ic.target_id = tu.user_id
+        LEFT JOIN im_chat_rooms icr ON ic.target_id = icr.id
+        <where>
+            <if test="param.userId != null">
+                and ic.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.targetType != null">
+                and ic.target_type = #{param.targetType}
+            </if>
+            <if test="param.status != null">
+                and ic.status = #{param.status}
+            </if>
+            <if test="param.targetUserName != null and param.targetUserName != ''">
+                and tu.user_name like concat('%', #{param.targetUserName} ,'%')
+            </if>
+            <if test="param.targetChatRoomsName != null and param.targetChatRoomsName != ''">
+                and icr.name like concat('%', #{param.targetChatRoomsName}, '%')
+            </if>
+            <if test="param.reason != null and param.reason != ''">
+                and ic.reason = #{param.reason}
+            </if>
+        </where>
+        order by ic.create_time desc
+    </select>
+</mapper>

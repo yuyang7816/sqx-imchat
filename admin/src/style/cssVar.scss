@@ -1,0 +1,34 @@
+/**
+ * 公用的 css 变量 · 对齐 yanglao-admin-v1 Token
+ */
+:root {
+    --nf-brand: #4286fa;
+    --nf-brand-deep: #1066f9;
+    --nf-brand-lite: #e8f0fe;
+    --nf-page-bg: #f4f6fa;
+    --nf-sidebar-bg: #ffffff;
+    --nf-sidebar-bg-alt: #f7f8fa;
+    --nf-navbar-bg: #ffffff;
+    --nf-card-bg: #ffffff;
+    --nf-border: #e8eaed;
+    --nf-text-primary: #1a2433;
+    --nf-text-regular: #303133;
+    --nf-text-secondary: #909399;
+
+    --bg-color: var(--nf-page-bg);
+    --bg-color-2: var(--nf-sidebar-bg);
+    --bg-color-3: var(--nf-page-bg);
+    --text-color: var(--nf-text-regular);
+    --text-color-1: var(--nf-text-secondary);
+    --text-color-2: var(--nf-text-primary);
+    --border-color: var(--nf-border);
+    --theme-color: var(--nf-brand);
+    --navbar-height: 56px;
+    --tags-height: 40px;
+    --menu-width: 230px;
+    --menu-width-collapsed: 64px;
+    --page-gap: 12px;
+    --bt-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    --bt-box-shadow-1: 0 1px 4px rgba(0, 0, 0, 0.06);
+    --box-shadow-2: 0 1px 0 rgba(0, 0, 0, 0.06);
+}

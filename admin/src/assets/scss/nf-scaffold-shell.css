@@ -1,0 +1,470 @@
+/**
+ * 管理端壳层皮肤 · yanglao-admin-v1 · Brand #4286fa
+ */
+:root {
+  --nf-brand: #4286fa;
+  --nf-brand-deep: #1066f9;
+  --nf-brand-lite: #e8f0fe;
+  --nf-page-bg: #f4f6fa;
+  --nf-sidebar-bg: #ffffff;
+  --nf-sidebar-bg-alt: #f7f8fa;
+  --nf-navbar-bg: #ffffff;
+  --nf-card-bg: #ffffff;
+  --nf-border: #e8eaed;
+  --nf-text-primary: #1a2433;
+  --nf-text-regular: #303133;
+  --nf-text-secondary: #909399;
+  --nf-space-xs: 8px;
+  --nf-space-sm: 12px;
+  --nf-space-md: 16px;
+  --nf-space-lg: 20px;
+  --nf-space-xl: 24px;
+  --nf-radius-sm: 6px;
+  --nf-radius-md: 8px;
+  --nf-radius-lg: 10px;
+  --nf-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --nf-shadow-navbar: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --el-color-primary: #4286fa;
+}
+
+/* ── 全局壳 ── */
+.site-wrapper {
+  background: var(--nf-page-bg);
+  min-height: 100vh;
+}
+
+/* ── 顶栏 ── */
+.site-navbar {
+  height: 56px;
+  background: var(--nf-navbar-bg);
+  border-bottom: 1px solid var(--nf-border);
+  box-shadow: var(--nf-shadow-navbar);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--nf-space-md);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.site-navbar__left,
+.site-navbar__center,
+.site-navbar__right {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.site-navbar__left {
+  gap: var(--nf-space-sm);
+  flex-shrink: 0;
+}
+
+.site-navbar__center {
+  flex: 1;
+  justify-content: center;
+  gap: var(--nf-space-xs);
+  min-width: 0;
+  padding: 0 var(--nf-space-md);
+}
+
+.site-navbar__right {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.site-navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--nf-space-sm);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.site-navbar__logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--nf-radius-sm);
+  flex-shrink: 0;
+}
+
+.site-navbar__logo-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--nf-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.site-navbar__collapse-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-radius-sm);
+  background: var(--nf-sidebar-bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--nf-text-regular);
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.site-navbar__collapse-btn:hover {
+  background: var(--nf-brand-lite);
+  color: var(--nf-brand);
+}
+
+.page-context-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--nf-brand-lite);
+  color: var(--nf-brand);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.page-context-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--nf-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── user-pill ── */
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--nf-radius-md);
+  transition: background 0.2s;
+}
+
+.user-pill:hover {
+  background: var(--nf-sidebar-bg-alt);
+}
+
+.user-pill__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--nf-border);
+}
+
+.user-pill__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.user-pill__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nf-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.user-pill__role {
+  font-size: 11px;
+  color: var(--nf-text-secondary);
+}
+
+.user-pill__arrow {
+  color: var(--nf-text-secondary);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ── 侧栏 ── */
+.site-sidebar {
+  width: 230px;
+  background: var(--nf-sidebar-bg) !important;
+  border-right: 1px solid var(--nf-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.2s;
+}
+
+.site-sidebar.is-collapsed {
+  width: 64px;
+}
+
+.site-sidebar__head {
+  padding: var(--nf-space-sm) var(--nf-space-md);
+  background: var(--nf-sidebar-bg-alt);
+  border-bottom: 1px solid var(--nf-border);
+  flex-shrink: 0;
+}
+
+.site-sidebar__head-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: var(--nf-brand-lite);
+  color: var(--nf-brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.site-sidebar__menu {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.site-sidebar__foot {
+  padding: var(--nf-space-sm) var(--nf-space-md);
+  border-top: 1px solid var(--nf-border);
+  display: flex;
+  align-items: center;
+  gap: var(--nf-space-xs);
+  flex-shrink: 0;
+}
+
+.site-sidebar__foot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--nf-brand);
+  flex-shrink: 0;
+}
+
+.site-sidebar__foot-text {
+  font-size: 12px;
+  color: var(--nf-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-sidebar.is-collapsed .site-sidebar__head-badge,
+.site-sidebar.is-collapsed .site-sidebar__foot-text {
+  display: none;
+}
+
+/* ── 侧栏菜单选中态 ── */
+.site-sidebar .el-menu-item.is-active,
+.site-sidebar .el-sub-menu.is-active > .el-sub-menu__title,
+.nf-menu-item.is-active {
+  background: var(--nf-brand-lite) !important;
+  color: var(--nf-brand) !important;
+  position: relative;
+}
+
+.site-sidebar .el-menu-item.is-active::before,
+.site-sidebar .el-sub-menu.is-active > .el-sub-menu__title::before,
+.nf-menu-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--nf-brand);
+  border-radius: 0 2px 2px 0;
+}
+
+.site-sidebar .el-menu-item:hover,
+.site-sidebar .el-sub-menu__title:hover {
+  background: var(--nf-sidebar-bg-alt) !important;
+}
+
+.site-sidebar .el-menu-item.is-active:hover {
+  background: var(--nf-brand-lite) !important;
+}
+
+.site-sidebar .el-menu {
+  border-right: none !important;
+  background: transparent !important;
+  overflow-x: hidden;
+}
+
+.site-sidebar .el-menu-item,
+.site-sidebar .el-sub-menu__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 主内容区 ── */
+.site-body {
+  display: flex;
+  flex: 1;
+  height: 0;
+  overflow: hidden;
+}
+
+.site-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--nf-page-bg);
+  min-width: 0;
+}
+
+.site-tags-bar {
+  height: 40px;
+  background: var(--nf-navbar-bg);
+  border-bottom: 1px solid var(--nf-border);
+  flex-shrink: 0;
+}
+
+.site-view-container {
+  flex: 1;
+  height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── 按钮规则 ── */
+.site-wrapper .el-button--primary {
+  background-color: transparent;
+  border-color: var(--nf-brand);
+  color: var(--nf-brand);
+}
+
+.site-wrapper .el-button--primary:hover,
+.site-wrapper .el-button--primary:focus {
+  background-color: var(--nf-brand-lite);
+  border-color: var(--nf-brand);
+  color: var(--nf-brand);
+}
+
+.login-page .el-button--primary,
+.plat-auth__btn,
+.nf-login-submit.el-button--primary {
+  background: linear-gradient(180deg, var(--nf-brand) 0%, var(--nf-brand-deep) 100%) !important;
+  border-color: var(--nf-brand-deep) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px rgba(66, 134, 250, 0.22) !important;
+}
+
+.login-page .el-button--primary:hover,
+.nf-login-submit.el-button--primary:hover {
+  background: linear-gradient(180deg, #5a94fb 0%, var(--nf-brand-deep) 100%) !important;
+  border-color: var(--nf-brand-deep) !important;
+  color: #fff !important;
+}
+
+/* ── 列表骨架公用类 ── */
+.nf-page-hero {
+  padding: var(--nf-space-md) var(--nf-space-lg);
+  background: var(--nf-card-bg);
+  border-radius: var(--nf-radius-md);
+  margin-bottom: var(--nf-space-sm);
+  box-shadow: var(--nf-shadow-card);
+  position: relative;
+}
+
+.nf-page-hero::after {
+  content: '';
+  position: absolute;
+  left: var(--nf-space-lg);
+  right: var(--nf-space-lg);
+  bottom: 0;
+  height: 2px;
+  background: var(--nf-brand);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+
+.nf-page-hero .hero-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--nf-brand-lite);
+  color: var(--nf-brand);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: var(--nf-space-xs);
+}
+
+.nf-page-hero .hero-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--nf-text-primary);
+  margin: 0 0 4px;
+}
+
+.nf-page-hero .hero-desc {
+  font-size: 13px;
+  color: var(--nf-text-secondary);
+  margin: 0;
+}
+
+.nf-filter-card,
+.nf-table-card {
+  background: var(--nf-card-bg);
+  border-radius: var(--nf-radius-md);
+  padding: var(--nf-space-md);
+  margin-bottom: var(--nf-space-sm);
+  box-shadow: var(--nf-shadow-card);
+  border: 1px solid var(--nf-border);
+}
+
+.nf-filter-card .filter-head {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nf-text-primary);
+  margin-bottom: var(--nf-space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--nf-space-xs);
+}
+
+.nf-table-card .el-table th.el-table__cell {
+  background: var(--nf-sidebar-bg-alt) !important;
+  color: var(--nf-text-regular);
+  font-weight: 600;
+}
+
+/* 表格统一浅色行背景，避免暗色主题残留 */
+.site-wrapper .el-table {
+  --el-table-bg-color: var(--nf-card-bg);
+  --el-table-tr-bg-color: var(--nf-card-bg);
+  --el-table-header-bg-color: var(--nf-sidebar-bg-alt);
+  --el-table-row-hover-bg-color: var(--nf-brand-lite);
+  --el-table-text-color: var(--nf-text-regular);
+  --el-table-header-text-color: var(--nf-text-regular);
+}
+
+.site-wrapper .el-table td.el-table__cell,
+.site-wrapper .el-table th.el-table__cell {
+  background-color: var(--nf-card-bg) !important;
+}
+
+.site-wrapper .el-table th.el-table__cell {
+  background-color: var(--nf-sidebar-bg-alt) !important;
+}
+
+.site-wrapper .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: var(--nf-sidebar-bg-alt) !important;
+}
+
+.site-wrapper .el-table__body tr:hover > td.el-table__cell {
+  background-color: var(--nf-brand-lite) !important;
+}

@@ -1,0 +1,343 @@
+{
+	"easycom": {
+		"autoscan": true,
+		// 注意一定要放在custom里，否则无效，https://ask.dcloud.net.cn/question/131175
+		"custom": {
+			"^u--(.*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue",
+			"^up-(.*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue",
+			"^u-([^-].*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue"
+		}
+	},
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "消息",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/my/my",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#ffffff"
+			}
+		},
+		{
+			"path": "pages/msg/msg",
+			"style": {
+				"navigationBarTitleText": "通讯录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/webView/webView",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/find/find",
+			"style": {
+				"navigationBarTitleText": "发现",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/my/userInfo",
+			"style": {
+				"navigationBarTitleText": "个人信息",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/my/myQrCode",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#ffffff"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/search/search",
+			"style": {
+				"navigationBarTitleText": "搜索"
+			}
+		},
+		{
+			"path": "pages/login/register",
+			"style": {
+				"navigationBarTitleText": ""
+
+			}
+		},
+		{
+			"path": "pages/login/common",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		}
+	],
+	"subpackages": [{
+		"root": "package",
+		"pages": [{
+			"path": "setting/helpContont",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		}, {
+			"path": "setting/helpList",
+			"style": {
+				"navigationBarTitleText": "帮助中心",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "setting/fankui",
+			"style": {
+				"navigationBarTitleText": "用户反馈"
+			}
+		}, {
+			"path": "group/chathistory",
+			"style": {
+				"navigationBarTitleText": "群聊记录",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "group/deletePeople",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "group/transfer",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "group/addPeople",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "group/addGroup",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		}, {
+			"path": "setting/agreement",
+			"style": {
+				"navigationBarTitleText": "协议"
+			}
+		}, {
+			"path": "wallet/payMoneyWallet",
+			"style": {
+				"navigationBarTitleText": "充值"
+			}
+		}, {
+			"path": "wallet/cashList",
+			"style": {
+				"navigationBarTitleText": "提现记录",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "wallet/moneyList",
+			"style": {
+				"navigationBarTitleText": "钱包明细",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "wallet/withdrawal",
+			"style": {
+				"navigationBarTitleText": "提现"
+			}
+		}, {
+			"path": "wallet/paymentUser",
+			"style": {
+				"navigationBarTitleText": "付款"
+			}
+		}, {
+			"path": "setting/setting",
+			"style": {
+				"navigationBarTitleText": "设置中心"
+			}
+		}, {
+			"path": "wallet/setMoney",
+			"style": {
+				"navigationBarTitleText": "设置金额"
+			}
+		}, {
+			"path": "wallet/getPaymentCode",
+			"style": {
+				"navigationBarTitleText": "二维码收款",
+				"navigationBarBackgroundColor": "#4689FD",
+				"navigationBarTextStyle": "white"
+			}
+		}, {
+			"path": "wallet/paymentCode",
+			"style": {
+				"navigationBarTitleText": "二维码付款",
+				"navigationBarBackgroundColor": "#4689FD",
+				"navigationBarTextStyle": "white"
+			}
+		}, {
+			"path": "wallet/wallet",
+			"style": {
+				"navigationBarTitleText": "我的钱包"
+				// "navigationBarBackgroundColor": "#448AFD",
+				// "navigationBarTextStyle": "white"
+			}
+		}, {
+			"path": "friend/verifyMsg",
+			"style": {
+				"navigationBarTitleText": "申请添加朋友"
+			}
+		}, {
+			"path": "friend/newFriend",
+			"style": {
+				"navigationBarTitleText": "添加好友"
+			}
+		}, {
+			"path": "uploadUser/uploadUser",
+			"style": {
+				"navigationBarTitleText": "修改"
+			}
+		}, {
+			"path": "group/notice",
+			"style": {
+				"navigationBarTitleText": "群公告"
+			}
+		}, {
+			"path": "group/groupCode",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#ffffff"
+			}
+		}, {
+			"path": "group/setGroupName",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#ffffff"
+			}
+		}, {
+			"path": "group/groupInfo",
+			"style": {
+				"navigationBarTitleText": "群聊信息"
+			}
+		}, {
+			"path": "friendCircle/addFriendCircle",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "friendCircle/deleteFriendCircle",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "group/userList",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "group/msg",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "msg/msg",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "msg/newFirde",
+			"style": {
+				"navigationBarTitleText": "新朋友",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "msg/crowdList",
+			"style": {
+				"navigationBarTitleText": "群聊",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "msg/byUserInfo",
+			"style": {
+				"navigationBarTitleText": "用户",
+				"navigationBarBackgroundColor": "#ffffff"
+			}
+		}, {
+			"path": "msg/setNotes",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#ffffff"
+			}
+		}, {
+			"path": "friendCircle/friendCircle",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom",
+				"enablePullDownRefresh": true
+			}
+		}, {
+			"path": "report/report",
+			"style": {
+				"navigationBarTitleText": "举报"
+			}
+		}, {
+			"path": "friend/addFriend",
+			"style": {
+				"navigationBarTitleText": "添加好友"
+			}
+		}]
+	}],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "IM聊天",
+		"navigationBarBackgroundColor": "#F6FAFF",
+		"backgroundColor": "#F6FAFF"
+	},
+	"tabBar": {
+		"color": "#283F65",
+		"selectedColor": "#4488FC",
+		"backgroundColor": "#FFFFFF",
+		"borderStyle": "white",
+
+		"list": [{
+			"pagePath": "pages/index/index",
+			"iconPath": "static/image/tabbar/index.png",
+			"selectedIconPath": "static/image/tabbar/index_.png",
+			"text": "首页"
+		}, {
+			"pagePath": "pages/msg/msg",
+			"iconPath": "static/image/tabbar/msg.png",
+			"selectedIconPath": "static/image/tabbar/msg_.png",
+			"text": "通讯录"
+		}, {
+			"pagePath": "pages/find/find",
+			"iconPath": "/static/image/tabbar/find.png",
+			"selectedIconPath": "/static/image/tabbar/find_.png",
+			"text": "发现"
+		}, {
+			"pagePath": "pages/my/my",
+			"iconPath": "static/image/tabbar/my.png",
+			"selectedIconPath": "static/image/tabbar/my_.png",
+			"text": "我的"
+		}]
+	},
+	"uniIdRouter": {}
+}

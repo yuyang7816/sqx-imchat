@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.group.db.mapper.ImRoomParticipantsMapper">
+    <delete id="deleteUserMessage">
+        DELETE imp
+        FROM
+            im_message_participants imp
+        LEFT JOIN im_messages im ON imp.message_id = im.id
+        WHERE
+            im.target_type = 2
+          AND im.target_id = #{groupId}
+          AND imp.user_id = #{targetUserId}
+    </delete>
+    <select id="getMyGroupList" resultType="com.sqx.app.group.db.domain.vo.ImChatRoomsVo">
+        SELECT
+            cr.*
+        FROM
+            im_room_participants rp
+        LEFT JOIN im_chat_rooms cr ON rp.room_id = cr.id
+        WHERE
+            rp.user_id = #{userId}
+            <if test="query != null and query != ''">
+                and cr.name like concat('%', #{query} ,'%')
+            </if>
+        order by cr.create_time desc
+    </select>
+    <select id="groupUserList" resultType="com.sqx.app.group.db.domain.vo.GroupUserListVo">
+        SELECT
+            u.*,
+            irp.create_time as joinTime
+        FROM
+            im_room_participants irp
+        LEFT JOIN im_chat_rooms icr ON icr.id = irp.room_id
+        LEFT JOIN tb_user u ON irp.user_id = u.user_id
+        WHERE
+            irp.room_id = #{param.groupId}
+        <if test="param.userName != null and param.userName != ''">
+            and u.user_name like concat('%', #{param.userName} ,'%')
+        </if>
+        <if test="param.phone != null and param.phone != ''">
+            and u.phone like concat('%', #{param.phone} ,'%')
+        </if>
+        order by irp.create_time asc
+    </select>
+    <select id="getUserIdList" resultType="java.lang.Long">
+        SELECT
+            user_id
+        FROM
+            im_room_participants
+        WHERE
+            room_id = #{groupId}
+    </select>
+</mapper>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.friend.db.mapper.ImFriendsMapper">
+    <select id="friendPage" resultType="com.sqx.domain.db.entity.UserEntity">
+        SELECT
+            u.*
+        FROM
+            im_friends f
+        LEFT JOIN tb_user u ON f.user_id_from = u.user_id
+        WHERE f.user_id_to = #{userId}
+    </select>
+
+    <select id="friendList" resultType="com.sqx.domain.db.entity.UserEntity">
+        SELECT
+            u.*,
+            f.remark
+        FROM
+            im_friends f
+        LEFT JOIN tb_user u ON f.user_id_to = u.user_id
+        WHERE f.user_id_from = #{userId}
+    </select>
+
+    <select id="search" resultType="com.sqx.domain.db.entity.UserEntity">
+        SELECT
+            tu.*
+        FROM
+            im_friends f
+        LEFT JOIN tb_user tu ON f.user_id_from = tu.user_id
+        WHERE
+            f.user_id_from = #{param.userId}
+          AND (
+                tu.user_id = #{param.key}
+               OR tu.user_name LIKE concat('%', #{param.key} ,'%')
+               OR tu.phone LIKE concat('%', #{param.key} ,'%')
+              )
+    </select>
+    <select id="friendInfo" resultType="com.sqx.app.friend.db.domain.vo.FriendInfoVO">
+        SELECT
+            imf.remark,
+            u.*
+        FROM
+            im_friends imf
+        LEFT JOIN tb_user u ON imf.user_id_to = u.user_id
+        WHERE
+            imf.user_id_from = #{userId}
+          AND imf.user_id_to = #{friendUserId}
+    </select>
+    <select id="indexSearch" resultType="com.sqx.domain.db.entity.UserEntity">
+        SELECT
+            u.*
+        FROM
+            im_friends ifr
+        LEFT JOIN tb_user u ON u.user_id = ifr.user_id_to
+        WHERE
+            ifr.user_id_to = #{userId}
+        AND (u.user_name LIKE concat('%', #{query} ,'%') OR ifr.remark LIKE concat('%', #{query} ,'%'))
+    </select>
+    <select id="getRemarkList" resultType="java.lang.String">
+        SELECT
+            remark
+        FROM
+            im_friends
+        WHERE
+            user_id_from = #{userId}
+    </select>
+    <select id="friendListWithSearchKey" resultType="com.sqx.domain.db.entity.UserEntity">
+        SELECT
+            u.*,
+            f.remark
+        FROM
+            im_friends f
+        LEFT JOIN tb_user u ON f.user_id_to = u.user_id
+        WHERE
+            f.user_id_from = #{userId}
+        <if test="searchKey != null and searchKey != ''">
+            and (u.user_name like concat('%', #{searchKey} ,'%') or f.remark like concat('%', #{searchKey} ,'%'))
+        </if>
+    </select>
+</mapper>

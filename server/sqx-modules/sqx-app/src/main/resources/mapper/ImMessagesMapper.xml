@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.history.db.mapper.ImMessagesMapper">
+    <select id="getUserChatHistoryList" resultType="com.sqx.app.history.db.domain.entity.ImMessages">
+        SELECT
+            m.*
+        FROM
+            `im_messages` m
+            LEFT JOIN `im_message_participants` mp ON m.id = mp.message_id
+        WHERE
+            m.target_type = 1
+          AND mp.user_id IN (#{userId}, #{targetId})
+          AND m.sender_user_id IN (#{userId}, #{targetId})
+    </select>
+
+    <select id="getGroupChatHistoryList" resultType="com.sqx.app.history.db.domain.vo.MessagesVo">
+        SELECT
+            im.id,
+            im.sender_user_id,
+            im.content,
+            im.target_id,
+            im.target_type,
+            im.type,
+            im.create_time,
+            u.avatar AS senderAvatar
+        FROM
+            `im_message_participants` imp
+            LEFT JOIN im_messages im ON imp.message_id = im.id
+            LEFT JOIN tb_user u ON im.sender_user_id = u.user_id
+        WHERE
+            imp.user_id = #{userId}
+        AND im.target_id = #{targetId}
+        <if test="content != null and content != ''">
+            and im.content like concat('%', #{content} ,'%')
+        </if>
+        order by im.create_time desc
+    </select>
+
+    <select id="getUnreadHistoryList" resultType="com.sqx.app.history.db.domain.vo.ImMessagesDto">
+        SELECT
+            m.*,
+            u.user_name as senderUserName,
+            u.avatar as senderUserAvatar
+        FROM
+            `im_message_participants` mp
+        LEFT JOIN `im_messages` m ON mp.message_id = m.id
+        LEFT JOIN `tb_user` u ON m.sender_user_id = u.user_id
+        WHERE mp.read_status = 0 AND mp.user_id = #{userId}
+    </select>
+
+    <select id="pageInfo" resultType="com.sqx.app.history.db.domain.vo.MessagesVo">
+        SELECT
+            im.*,
+            u.avatar as senderAvatar
+        FROM
+            `im_messages` im
+        LEFT JOIN tb_user u ON im.sender_user_id = u.user_id
+        WHERE
+            ((im.sender_user_id = #{param.userId} AND im.target_id = #{param.targetId} )
+            OR ( im.sender_user_id = #{param.targetId} AND im.target_id = #{param.userId} ))
+        <if test="param.type != null">
+            and im.type = #{param.type}
+        </if>
+        <if test="param.senderUserId != null">
+            and im.sender_user_id = #{param.senderUserId}
+        </if>
+        <if test="param.targetType != null">
+            and im.target_type = #{param.targetType}
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            and u.user_name like concat('%', #{param.userName}, '%')
+        </if>
+        <if test="param.content != null and param.content != ''">
+            and im.content like concat('%', #{param.content} ,'%')
+        </if>
+        order by im.create_time desc
+    </select>
+
+    <select id="getList" resultType="com.sqx.app.history.db.domain.vo.MessageParticipantsVo">
+        SELECT
+            mp.*,
+            u.user_name,
+            u.avatar
+        FROM
+            im_message_participants mp
+        LEFT JOIN tb_user u ON mp.user_id = u.user_id
+        where mp.message_id = #{messageId}
+    </select>
+    <select id="indexHistoryList" resultType="com.sqx.app.history.db.domain.vo.IndexHistoryListVo">
+        SELECT
+            im.id,
+            im.content,
+            im.type,
+            im.target_type,
+            im.target_id,
+            im.sender_user_id,
+            im.read_status,
+            im.create_time,
+            im.update_time
+        FROM
+            im_messages AS im
+        WHERE
+            id IN ((
+                SELECT
+                    MAX( id )
+                FROM
+                    im_messages
+                WHERE
+                    target_type = 1
+                  AND ( sender_user_id = #{userId} OR target_id = #{userId} )
+                GROUP BY
+                    LEAST( sender_user_id, target_id ),
+                    GREATEST( sender_user_id, target_id )
+            ))
+    </select>
+    <select id="getOpUserInfo" resultType="com.sqx.app.history.db.domain.vo.OpUserInfoDto">
+        SELECT
+            u.avatar,
+            u.user_name,
+            imf.remark
+        FROM
+            `tb_user` u
+        LEFT JOIN im_friends imf ON u.user_id = imf.user_id_to AND imf.user_id_from = #{userId}
+        where u.user_id = #{opUserId}
+    </select>
+    <select id="searchUserMessage" resultType="com.sqx.app.history.db.domain.vo.ImMessageVo">
+        SELECT im.* FROM im_messages im
+        WHERE
+            im.target_type = 1
+      AND (im.sender_user_id = #{userId} OR im.target_id = #{userId})
+      AND im.content LIKE concat('%', #{query} ,'%')
+    </select>
+    <select id="searchUserGroupMessage" resultType="com.sqx.app.history.db.domain.vo.ImMessageVo">
+        SELECT
+            im.*
+        FROM
+            im_message_participants imp
+        LEFT JOIN im_messages im ON imp.message_id = im.id
+        WHERE
+            im.target_type = 2
+          AND imp.user_id = #{userId}
+          AND im.content LIKE concat('%', #{query} ,'%')
+    </select>
+    <select id="groupHistory" resultType="com.sqx.app.history.db.domain.vo.MessagesVo">
+        SELECT
+            DISTINCT im.id,
+            im.sender_user_id,
+            im.content,
+            im.target_id,
+            im.target_type,
+            im.type,
+            im.create_time,
+            u.avatar AS senderAvatar,
+            u.user_name as senderUserName,
+            icr.`name` as groupName
+        FROM
+        `im_message_participants` imp
+        LEFT JOIN im_messages im ON imp.message_id = im.id
+        LEFT JOIN tb_user u ON im.sender_user_id = u.user_id
+        LEFT JOIN im_chat_rooms icr ON im.target_id = icr.id
+        <where>
+            im.target_type = 2
+            <if test="param.userId != null">
+                and im.sender_user_id = #{param.userId}
+            </if>
+            <if test="param.groupId != null">
+                AND im.target_id = #{param.groupId}
+            </if>
+            <if test="param.content != null and param.content != ''">
+                and im.content like concat('%', #{param.content} ,'%')
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+        </where>
+        order by im.create_time desc
+    </select>
+
+    <select id="userHistory" resultType="com.sqx.app.history.db.domain.vo.MessagesVo">
+        SELECT
+            im.*,
+            u.user_name as senderUserName,
+            u.avatar as senderAvatar
+        FROM
+            im_messages im
+        LEFT JOIN tb_user u ON im.sender_user_id = u.user_id
+        WHERE
+            target_type = 1
+        <if test="param.userId != null">
+            and im.user_id = #{param.userId}
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            and u.user_name like concat('%', #{param.userName} ,'%')
+        </if>
+        <if test="param.content != null and param.content != ''">
+            and im.content like concat('%', #{param.content} ,'%')
+        </if>
+        order by im.create_time desc
+    </select>
+    <select id="chatHistory" resultType="com.sqx.app.history.db.domain.vo.ChatHistoryVo">
+        SELECT
+            LEAST(im.sender_user_id, im.target_id) AS senderUserId,
+            GREATEST(im.sender_user_id, im.target_id) AS receiverUserId,
+            COUNT(im.id) AS messageCount,
+            MAX(im.create_time) AS lastMessageTime,
+            tu.user_name as senderUserName,
+            tu.avatar as senderAvatar,
+            u.user_name as receiverUserName,
+            u.avatar as receiverAvatar
+        FROM im_messages im
+         LEFT JOIN tb_user tu ON im.sender_user_id = tu.user_id
+         LEFT JOIN tb_user u ON im.target_id = u.user_id
+        WHERE im.target_type = 1
+        <if test="param.userId != null">
+            and tu.user_id = #{param.userId}
+            or u.user_id = #{param.userId}
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            and tu.user_name like concat('%', #{param.userName} ,'%')
+            or u.user_name like concat('%', #{param.userName} ,'%')
+        </if>
+        GROUP BY LEAST(im.sender_user_id, im.target_id), GREATEST(im.sender_user_id, im.target_id)
+        ORDER BY lastMessageTime DESC
+    </select>
+    <select id="userChatHistory" resultType="com.sqx.app.history.db.domain.vo.MessagesVo">
+        SELECT
+            im.*,
+            tu.user_name AS senderUserName,
+            tu.avatar AS senderAvatar
+        FROM
+            im_messages im
+        LEFT JOIN tb_user tu ON im.sender_user_id = tu.user_id
+        WHERE
+            im.target_type = 1
+          AND (
+            (im.sender_user_id = #{param.senderUserId} AND im.target_id = #{param.receiverUserId}) OR
+            (im.sender_user_id = #{param.receiverUserId} AND im.target_id = #{param.senderUserId})
+            )
+        <if test="param.content != null and param.content != ''">
+            and im.content like concat('%', #{param.content} ,'%')
+        </if>
+        ORDER BY im.create_time DESC
+    </select>
+</mapper>

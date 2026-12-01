@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.posts.db.mapper.ImPostsMapper">
+    <select id="viewPosts" resultType="com.sqx.app.posts.db.domain.entity.ImPosts">
+        (
+            SELECT
+                p.id,
+                p.user_id,
+                p.content,
+                p.img_url,
+                p.video_url,
+                p.location,
+                p.privacy,
+                p.create_time,
+                p.update_time,
+                u.user_name,
+                u.avatar,
+                NULL AS remark
+            FROM
+                im_posts AS p
+            LEFT JOIN tb_user AS u ON p.user_id = u.user_id
+            WHERE p.user_id = #{userId}
+        )
+        UNION
+        (
+            SELECT
+                p.id,
+                p.user_id,
+                p.content,
+                p.img_url,
+                p.video_url,
+                p.location,
+                p.privacy,
+                p.create_time,
+                p.update_time,
+                u.user_name,
+                u.avatar,
+                f.remark
+            FROM
+                im_posts AS p
+            LEFT JOIN tb_user AS u ON p.user_id = u.user_id
+            INNER JOIN im_friends AS f ON p.user_id = f.user_id_to
+            WHERE f.user_id_from = #{userId}
+        )
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="pageInfo" resultType="com.sqx.app.posts.db.domain.vo.ImPostsVo">
+        SELECT
+            p.*,
+            u.user_name,
+            u.avatar
+        FROM
+            `im_posts` p
+        LEFT JOIN tb_user u ON p.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and p.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.location != null and param.location != ''">
+                and p.location like concat('%', #{param.location} ,'%')
+            </if>
+            <if test="param.privacy != null">
+                and p.privacy = #{param.privacy}
+            </if>
+        </where>
+        order by p.create_time desc
+    </select>
+
+    <select id="info" resultType="com.sqx.app.posts.db.domain.vo.ImPostsVo">
+        SELECT
+            p.*,
+            u.user_name
+        FROM
+            `im_posts` p
+        LEFT JOIN tb_user u ON p.user_id = u.user_id
+        where p.id = #{id}
+    </select>
+    <select id="userPosts" resultType="com.sqx.app.posts.db.domain.entity.ImPosts">
+        SELECT
+            ip.*,
+            u.user_name,
+            u.avatar,
+            ifr.remark
+        FROM
+            im_posts ip
+        LEFT JOIN tb_user u ON ip.user_id = u.user_id
+        LEFT JOIN im_friends ifr ON ifr.user_id_to = ip.user_id
+        WHERE
+            ip.user_id = #{userId}
+        ORDER BY ip.create_time DESC
+    </select>
+</mapper>

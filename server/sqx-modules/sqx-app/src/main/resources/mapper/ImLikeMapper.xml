@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.posts.db.mapper.ImLikeMapper">
+    <select id="getPostsLikeDataList" resultType="com.sqx.app.posts.db.domain.vo.ImPostsLikeData">
+        SELECT
+            l.id,
+            l.post_id,
+            l.user_id,
+            l.create_time,
+            u.user_name,
+            u.avatar
+        FROM
+            im_like l
+        LEFT JOIN tb_user u ON l.user_id = u.user_id
+        WHERE l.post_id = #{postsId}
+    </select>
+    <select id="getPostsCommentDataList" resultType="com.sqx.app.posts.db.domain.vo.ImPostsCommentData">
+        SELECT
+            c.id,
+            c.post_id,
+            c.user_id,
+            c.content,
+            c.create_time,
+            u.user_name,
+            u.avatar
+        FROM
+            im_comment c
+                LEFT JOIN tb_user u ON c.user_id = u.user_id
+        WHERE
+            c.post_id = #{postsId}
+    </select>
+    <select id="getUnReadNum" resultType="java.lang.Long">
+        SELECT
+            count(*)
+        FROM
+            im_like il
+        LEFT JOIN im_posts ip ON il.post_id = ip.id
+        WHERE
+            il.read_status = 0
+            and ip.user_id = #{userId}
+    </select>
+</mapper>

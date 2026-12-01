@@ -1,0 +1,34 @@
+/**
+ * Element Plus 主题 · Brand #4286fa
+ */
+:root {
+    --el-color-primary: #4286fa !important;
+    --el-color-primary-rgb: 66, 134, 250 !important;
+    --el-color-primary-light-3: #7eacfc !important;
+    --el-color-primary-light-5: #a8c8fd !important;
+    --el-color-primary-light-7: #d2e3fe !important;
+    --el-color-primary-light-8: #e8f0fe !important;
+    --el-color-primary-light-9: #f0f5ff !important;
+    --el-color-primary-dark-2: #1066f9 !important;
+    --el-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+    --el-bg-color: #ffffff;
+    --el-bg-color-page: #f4f6fa;
+    --el-fill-color-blank: #ffffff;
+    --el-text-color-primary: #1a2433;
+    --el-text-color-regular: #303133;
+}
+
+.el-scrollbar {
+    .el-scrollbar__bar {
+        border-radius: 2px !important;
+        .el-scrollbar__thumb {
+            background-color: rgba(144, 147, 153, 0.4) !important;
+            opacity: 1 !important;
+        }
+    }
+}
+
+.el-message {
+    border-radius: 8px !important;
+    box-shadow: var(--bt-box-shadow-1);
+}

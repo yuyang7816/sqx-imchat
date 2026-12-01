@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.withdrawal.db.mapper.WithdrawalMapper">
+
+    <select id="pageInfo" resultType="com.sqx.app.withdrawal.domain.vo.WithdrawalVo">
+        SELECT
+            w.id,
+            w.user_id,
+            w.amount,
+            w.out_amount,
+            w.service_fee,
+            w.out_time,
+            w.order_no,
+            w.state,
+            w.refund,
+            w.type,
+            w.account_name,
+            w.account_number,
+            w.create_time,
+            w.update_time,
+            u.user_name,
+            u.avatar
+        FROM
+            withdrawal AS w
+        LEFT JOIN tb_user AS u ON w.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and w.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.orderNo != null and param.orderNo != ''">
+                and w.order_no like concat('%', #{param.orderNo} ,'%')
+            </if>
+            <if test="param.state != null">
+                and w.state = #{param.state}
+            </if>
+            <if test="param.type != null">
+                and w.type = #{param.type}
+            </if>
+            <if test="param.accountName != null and param.accountName != ''">
+                and w.account_name like concat('%', #{param.accountName} ,'%')
+            </if>
+            <if test="param.accountNumber != null and param.accountNumber != ''">
+                and w.account_number like concat('%', #{param.accountNumber} ,'%')
+            </if>
+            <if test="param.startTime != null and param.endTime != null">
+                and w.create_time between #{param.startTime} and #{param.endTime}
+            </if>
+        </where>
+        order by w.create_time desc
+    </select>
+
+    <select id="totalAmount" resultType="java.math.BigDecimal">
+        SELECT
+            IFNULL(SUM(amount), 0)
+        FROM
+            withdrawal
+        WHERE
+            state = 1
+        <if test="startTime != null and endTime != null">
+            and create_time between #{startTime} and #{endTime}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.history.db.mapper.ImMessageParticipantsMapper">
+    <update id="updateGroupReadStatus">
+        UPDATE im_message_participants imp
+            LEFT JOIN im_messages im ON imp.message_id = im.id
+        SET imp.read_status = 1
+        WHERE
+            im.target_type = 2
+          AND imp.user_id = #{userId}
+          AND im.target_id = #{groupId}
+          AND imp.read_status = 0
+    </update>
+    <select id="getList" resultType="com.sqx.app.history.db.domain.vo.MessageParticipantsVo">
+
+    </select>
+    <select id="findUserChatRoomMessage" resultType="com.sqx.app.history.db.domain.entity.ImMessages">
+        SELECT
+            im.id,
+            im.content,
+            im.type,
+            im.target_type,
+            im.sender_user_id,
+            im.create_time,
+            im.update_time,
+            im.target_id,
+            im.read_status
+        FROM
+            im_message_participants AS imp
+        LEFT JOIN im_messages AS im ON imp.message_id = im.id
+        WHERE imp.user_id = #{userId}
+        <if test="chatRoomIds != null and chatRoomIds.size() > 0">
+        AND im.target_id IN
+        <foreach collection="chatRoomIds" item="chatRoomId" open="(" close=")" separator=",">
+             #{chatRoomId}
+        </foreach>
+        </if>
+        ORDER BY im.create_time DESC
+    </select>
+    <select id="countGroupUnreadNum" resultType="java.lang.Long">
+        SELECT
+            COUNT(*)
+        FROM
+            im_message_participants imp
+        LEFT JOIN im_messages im ON imp.message_id = im.id
+        WHERE
+            im.target_type = 2
+          AND imp.user_id = #{userId}
+          AND im.target_id = #{groupId}
+          AND imp.read_status = 0
+    </select>
+</mapper>

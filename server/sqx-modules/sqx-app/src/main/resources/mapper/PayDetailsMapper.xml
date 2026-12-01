@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.wallet.db.mapper.PayDetailsMapper">
+
+    <select id="pageInfo" resultType="com.sqx.app.wallet.db.domain.vo.PayDetailsVo">
+        SELECT
+            pd.*,
+            u.user_name,
+            u.avatar,
+            u.phone
+        FROM
+            pay_details AS pd
+        LEFT JOIN tb_user AS u ON pd.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and pd.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.state != null">
+                and pd.state = #{param.state}
+            </if>
+            <if test="param.orderNo != null and param.orderNo != ''">
+                and pd.order_no like concat('%', #{param.orderNo} ,'%')
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and u.phone like concat('%', #{param.phone} ,'%')
+            </if>
+            <if test="param.startTime != null and param.endTime != ''">
+                and pd.create_time between #{param.startTime} and #{param.endTime}
+            </if>
+        </where>
+        order by pd.create_time desc
+    </select>
+    <select id="sumAmount" resultType="java.math.BigDecimal">
+        SELECT
+            IFNULL(SUM(amount), 0)
+        FROM
+            pay_details
+        WHERE
+            state = 1
+        <if test="platform != null">
+            and platform = #{platform}
+        </if>
+        <if test="tradeType != null and tradeType != ''">
+            and trade_type = #{tradeType}
+        </if>
+    </select>
+</mapper>

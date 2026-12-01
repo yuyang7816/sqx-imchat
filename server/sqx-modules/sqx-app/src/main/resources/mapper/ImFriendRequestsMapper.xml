@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.friend.db.mapper.ImFriendRequestsMapper">
+    <select id="page" resultType="com.sqx.app.friend.db.domain.vo.ImFriendRequestsVo">
+        SELECT
+            fr.*,
+            u.user_name,
+            u.avatar
+        FROM
+            `im_friend_requests` fr
+        LEFT JOIN tb_user u ON fr.sender_user_id = u.user_id
+        WHERE
+            fr.receiver_user_id = #{userId}
+        order by fr.create_time desc
+    </select>
+
+    <select id="getFriendNum" resultType="java.lang.Long">
+        SELECT
+            count(DISTINCT sender_user_id)
+        FROM
+            im_friend_requests
+        WHERE
+            receiver_user_id = #{userId}
+            AND `status` = 0
+    </select>
+</mapper>

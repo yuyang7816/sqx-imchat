@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.app.wallet.db.mapper.UserMoneyDetailsDao">
+
+    <select id="userMoneyDetails" resultType="com.sqx.app.wallet.db.domain.vo.UserMoneyDetailsVO">
+        SELECT
+            umd.*,
+            u.user_name,
+            u.avatar,
+            u.phone
+        FROM
+            user_money_details umd
+        LEFT JOIN tb_user u ON umd.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and umd.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.classify != null">
+                and umd.classify = #{param.classify}
+            </if>
+            <if test="param.type != null">
+                and umd.type = #{param.type}
+            </if>
+            <if test="param.state != null">
+                and umd.state = #{param.state}
+            </if>
+        </where>
+        order by umd.create_time desc
+    </select>
+</mapper>

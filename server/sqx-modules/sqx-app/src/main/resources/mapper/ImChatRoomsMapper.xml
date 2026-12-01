@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.group.db.mapper.ImChatRoomsMapper">
+    <select id="pageInfo" resultType="com.sqx.app.group.db.domain.entity.ImChatRooms">
+        SELECT
+            icr.*
+        FROM
+            im_chat_rooms icr
+        LEFT JOIN tb_user u ON icr.owner_user_id = u.user_id
+        <where>
+            <if test="param.name != null and param.name != ''">
+                and icr.name like concat('%', #{param.name} ,'%')
+            </if>
+            <if test="param.ownerUserId != null">
+                and icr.owner_user_id = #{param.ownerUserId}
+            </if>
+            <if test="param.ownerUserName != null and param.ownerUserName != ''">
+                and u.user_name like concat('%', #{param.ownerUserName}, '%')
+            </if>
+            <if test="param.status != null">
+                and icr.status = #{param.status}
+            </if>
+            <if test="param.inviteVerify != null">
+                and icr.invite_verify = #{param.inviteVerify}
+            </if>
+        </where>
+        order by icr.create_time desc
+    </select>
+    <select id="findUserChatRoomsIds" resultType="java.lang.Long">
+        SELECT
+            irp.room_id
+        FROM
+            im_room_participants irp
+        LEFT JOIN im_chat_rooms icr ON irp.room_id = icr.id
+        WHERE
+            irp.user_id = #{userId};
+    </select>
+    <select id="findUserAvatarList" resultType="java.lang.String">
+        SELECT
+            u.avatar
+        FROM
+            im_room_participants irp
+        LEFT JOIN im_chat_rooms icr ON irp.room_id = icr.id
+        LEFT JOIN tb_user u ON irp.user_id = u.user_id
+        WHERE icr.id = #{id}
+        LIMIT 9
+    </select>
+</mapper>
